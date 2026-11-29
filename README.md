@@ -2,7 +2,7 @@
 
 A **trial-ending / renewal reminder** email template, built with [Hyper Elements](https://github.com/hyper-elements/hyper-elements) for the Hyper Elements Template Challenge.
 
-![Trial ending email preview](docs/screencast.mp4)
+![Trial ending email preview](docs/screencast.gif)
 
 ## The idea
 
