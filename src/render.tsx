@@ -21,8 +21,16 @@ async function main() {
   console.log(outline(email));
 
   // Turn the email into HTML and plain text.
-  const { html, text, diagnostics } = await render(email);
+  const rendered = await render(email);
+  const { text, diagnostics } = rendered;
   console.log(formatDiagnostics(diagnostics));
+
+  // Load the two brand web fonts (Inter and Space Grotesk) from Google Fonts.
+  // Apple Mail, iOS Mail and some others show them. Gmail and classic Outlook
+  // ignore web fonts and fall back to Arial, which the theme already lists.
+  const fontLink =
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Space+Grotesk:wght@700&amp;display=swap">';
+  const html = rendered.html.replace("</head>", `${fontLink}</head>`);
 
   // Save both files in the out folder.
   await mkdir("out", { recursive: true });
